@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Performance System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>EduAnalytics</span>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <a href="/" class="nav-item">
+            <i class="fas fa-chart-pie"></i>
+            Dashboard
+        </a>
+
+        <a href="/add" class="nav-item">
+            <i class="fas fa-user-plus"></i>
+            Add Student
+        </a>
+
+        <a href="/students" class="nav-item">
+            <i class="fas fa-users"></i>
+            Students
+        </a>
+
+        <div class="sidebar-bottom">
+            <p>Student Performance System</p>
+            <small>Mini Project | AKTU</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h3>Student Analytics</h3>
+                <p>Academic Performance Management</p>
+            </div>
+
+            <div class="topbar-icon">
+                <i class="fas fa-user-circle"></i>
+                <span>Administrator</span>
+            </div>
+
+        </header>
+
+
+        <section class="container">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <p class="{{ category }}">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Student Performance Dashboard</h1>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Students</h3>
+        <h1>{{ total_students }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Passed</h3>
+        <h1>{{ passed }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Failed</h3>
+        <h1>{{ failed }}</h1>
+    </div>
+
+</div>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Average Attendance</h3>
+        <h1>{{ avg_attendance }}%</h1>
+    </div>
+
+    <div class="card">
+        <h3>Average Marks</h3>
+        <h1>{{ avg_marks }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Average Study Hours</h3>
+        <h1>{{ avg_hours }}</h1>
+    </div>
+
+</div>
+
+<div class="card">
+    <h2>Pass vs Fail Analysis</h2>
+
+    <canvas id="performanceChart"></canvas>
+</div>
+
+<a class="button" href="/add">Add Student</a>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const passed = Number("{{ passed }}");
+const failed = Number("{{ failed }}");
+
+new Chart(document.getElementById('performanceChart'), {
+
+    type: 'doughnut',
+
+    data: {
+
+        labels: ['Passed', 'Failed'],
+
+        datasets: [{
+            data: [passed, failed],
+            backgroundColor: ['#22c55e', '#ef4444']
+        }]
+
+    }
+
+});
+
+</script>
+
+{% endblock %}
